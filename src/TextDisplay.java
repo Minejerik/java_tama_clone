@@ -1,0 +1,40 @@
+import java.util.Scanner;
+
+public class TextDisplay extends Display {
+
+    Scanner input = new Scanner(System.in);
+
+    public TextDisplay(Game gameGiven) {
+        super(gameGiven);
+    }
+
+    private void printGame(GameState gameState){
+        String[] options = {"f", "l", "p", "m", "c", "s", "d", "a"};
+
+        if (gameState.currentSelected() != -1){
+            String optionSelected = options[gameState.currentSelected()];
+//            options[gameState.currentSelected()] = String.format("\033[47m%s\033[0m", optionSelected.toUpperCase());
+            options[gameState.currentSelected()] = optionSelected.toUpperCase();
+        }
+
+        System.out.println("=====================");
+        System.out.printf ("=   %s   %s   %s   %s   =%n", options[0], options[1], options[2], options[3]);
+        System.out.println("=                   =");
+        System.out.println("=                   =");
+        System.out.println("=       hai :3      =");
+        System.out.println("=                   =");
+        System.out.println("=                   =");
+        System.out.printf ("=   %s   %s   %s   %s   =%n", options[4], options[5], options[6], options[7]);
+        System.out.println("=====================");
+    }
+
+    public void getInput(){
+
+    }
+
+    @Override
+    public void startGame() {
+        GameState gameState = this.game.getGameState();
+        printGame(gameState);
+    }
+}

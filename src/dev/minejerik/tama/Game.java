@@ -90,6 +90,7 @@ public class Game {
                         changeMenu(CurrentMenu.MAIN);
                         break;
                 }
+                break;
             case LIGHT:
                 switch (actionPressed) {
                     case A:
@@ -108,6 +109,7 @@ public class Game {
                         break;
 
                 }
+                break;
 
         }
     }

@@ -1,4 +1,6 @@
-import enums.ActionPressed;
+package dev.minejerik.tama;
+
+import dev.minejerik.tama.enums.ActionPressed;
 
 import java.util.Scanner;
 

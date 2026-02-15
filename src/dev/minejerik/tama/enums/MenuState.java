@@ -1,4 +1,4 @@
-package enums;
+package dev.minejerik.tama.enums;
 
 public enum MenuState {
     NEUTRAL,

@@ -1,3 +1,5 @@
+package dev.minejerik.tama;
+
 public abstract class Display {
 
     public Game game;

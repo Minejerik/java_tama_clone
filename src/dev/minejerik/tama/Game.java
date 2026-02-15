@@ -1,6 +1,8 @@
-import enums.ActionPressed;
-import enums.CurrentMenu;
-import enums.MenuState;
+package dev.minejerik.tama;
+
+import dev.minejerik.tama.enums.ActionPressed;
+import dev.minejerik.tama.enums.CurrentMenu;
+import dev.minejerik.tama.enums.MenuState;
 
 public class Game {
     int currentlySelected = -1;
@@ -56,6 +58,6 @@ public class Game {
     }
 
     public GameState getGameState() {
-        return new GameState(currentlySelected, currentMenu);
+        return new GameState(currentlySelected, currentMenu, menuState);
     }
 }

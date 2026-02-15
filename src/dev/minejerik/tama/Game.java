@@ -22,6 +22,11 @@ public class Game {
     int happy = 0;
     int discipline = 0;
 
+    byte gameNum1 = 0;
+    byte gameNum2 = 0;
+    byte gameCount = 0;
+    boolean gameShow = false;
+
 
     private void changeMenu(CurrentMenu newMenu) {
         switch (newMenu) {
@@ -37,6 +42,9 @@ public class Game {
                 } else {
                     menuStateEnum = MenuStateEnum.LIGHT_OFF;
                 }
+                break;
+            case GAME:
+                menuStateEnum = MenuStateEnum.GAME_NEUTRAL;
                 break;
         }
         currentMenu = newMenu;
@@ -107,14 +115,25 @@ public class Game {
                     case C:
                         changeMenu(CurrentMenu.MAIN);
                         break;
-
                 }
                 break;
+            case GAME:
+                switch (actionPressed) {
+                    case A:
+                        break;
+                    case B:
+                        break;
+                    case C:
+                        changeMenu(CurrentMenu.MAIN);
+                        break;
 
+                }
+
+                break;
         }
     }
 
     public GameState getGameState() {
-        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping));
+        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow));
     }
 }

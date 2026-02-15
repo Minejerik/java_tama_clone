@@ -92,6 +92,34 @@ public class TextDisplayArt {
                                 """;
                 }
                 break;
+            case GAME:
+                String output = String.format("=        %d/5        =%n", gameState.menuState().gameCount() + 1);
+                output += String.format("=   %d           %s   =%n", gameState.menuState().gameNum1(), gameState.menuState().gameShow() ? gameState.menuState().gameNum2() : "?");
+
+                switch (menuStateEnum) {
+                    case GAME_NEUTRAL:
+                        output += """
+                                =                   =
+                                =                   =
+                                =      ₍^. .^₎⟆     =
+                                """;
+                        break;
+                    case GAME_CELEBRATE:
+                        output += """
+                                =        :))        =
+                                =      ₍^. .^₎⟆     =
+                                =                   =
+                                """;
+                        break;
+                    case GAME_SAD:
+                        output += """
+                                =                   =
+                                =        :((        =
+                                =      ₍^. .^₎⟆     =
+                                """;
+                        break;
+                }
+                return output;
 
             case null, default:
                 return String.format("smth fucked up </3%n%s doesn't exist yet%nkill minejerik for this%npress c to get back%n", gameState.currentMenu());

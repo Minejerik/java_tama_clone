@@ -6,4 +6,7 @@ public enum MenuStateEnum {
     FOOD_SNACK,
     LIGHT_ON,
     LIGHT_OFF,
+    GAME_NEUTRAL,
+    GAME_CELEBRATE,
+    GAME_SAD
 }

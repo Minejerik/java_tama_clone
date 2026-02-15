@@ -1,6 +1,8 @@
 package dev.minejerik.tama;
 
 import dev.minejerik.tama.enums.ActionPressed;
+import dev.minejerik.tama.helpers.TextDisplayArt;
+import dev.minejerik.tama.records.GameState;
 
 import java.util.Scanner;
 
@@ -12,35 +14,31 @@ public class TextDisplay extends Display {
         super(gameGiven);
     }
 
-    private void printGame(GameState gameState){
+    private void printGame(GameState gameState) {
         String[] options = {"f", "l", "p", "m", "c", "s", "d", "a"};
 
-        if (gameState.currentSelected() != -1){
+        if (gameState.currentSelected() != -1) {
             String optionSelected = options[gameState.currentSelected()];
 //            options[gameState.currentSelected()] = String.format("\033[47m%s\033[0m", optionSelected.toUpperCase());
             options[gameState.currentSelected()] = optionSelected.toUpperCase();
         }
 
         System.out.println("=====================");
-        System.out.printf ("=   %s   %s   %s   %s   =%n", options[0], options[1], options[2], options[3]);
-        System.out.println("=                   =");
-        System.out.println("=                   =");
-        System.out.println("=       hai :3      =");
-        System.out.println("=                   =");
-        System.out.println("=                   =");
-        System.out.printf ("=   %s   %s   %s   %s   =%n", options[4], options[5], options[6], options[7]);
+        System.out.printf("=   %s   %s   %s   %s   =%n", options[0], options[1], options[2], options[3]);
+        System.out.print(TextDisplayArt.getArt(gameState));
+        System.out.printf("=   %s   %s   %s   %s   =%n", options[4], options[5], options[6], options[7]);
         System.out.println("=====================");
         System.out.println(gameState.currentMenu());
     }
 
-    public ActionPressed getInput(){
+    public ActionPressed getInput() {
         String inputGiven = "";
         do {
             System.out.print("What button? (A/B/C): ");
             inputGiven = input.nextLine();
         } while (!(inputGiven.equalsIgnoreCase("A") || inputGiven.equalsIgnoreCase("B") || inputGiven.equalsIgnoreCase("C")));
 
-        if (inputGiven.equalsIgnoreCase("a")){
+        if (inputGiven.equalsIgnoreCase("a")) {
             return ActionPressed.A;
         } else if (inputGiven.equalsIgnoreCase("b")) {
             return ActionPressed.B;
@@ -58,8 +56,8 @@ public class TextDisplay extends Display {
         runGame();
     }
 
-    public void runGame(){
-        while (true){
+    public void runGame() {
+        while (true) {
             GameState gameState = this.game.getGameState();
             printGame(gameState);
             ActionPressed action = getInput();

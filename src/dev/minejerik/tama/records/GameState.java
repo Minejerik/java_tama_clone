@@ -1,6 +1,6 @@
-package dev.minejerik.tama;
+package dev.minejerik.tama.records;
+
 import dev.minejerik.tama.enums.CurrentMenu;
-import dev.minejerik.tama.enums.MenuState;
 
 public record GameState(int currentSelected, CurrentMenu currentMenu, MenuState menuState) {
 }

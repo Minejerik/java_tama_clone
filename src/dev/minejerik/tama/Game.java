@@ -2,52 +2,79 @@ package dev.minejerik.tama;
 
 import dev.minejerik.tama.enums.ActionPressed;
 import dev.minejerik.tama.enums.CurrentMenu;
-import dev.minejerik.tama.enums.MenuState;
+import dev.minejerik.tama.enums.MenuStateEnum;
+import dev.minejerik.tama.records.GameState;
+import dev.minejerik.tama.records.MenuState;
 
 public class Game {
     int currentlySelected = -1;
     CurrentMenu currentMenu = CurrentMenu.MAIN;
-    MenuState menuState = MenuState.NEUTRAL;
+    MenuStateEnum menuStateEnum = MenuStateEnum.NEUTRAL;
+
+    boolean eating = false;
+    boolean alert = false;
+    boolean decliningToEat = false;
+
+    int hunger = 0;
+    int happy = 0;
+    int discipline = 0;
 
 
-    private void changeMenu(CurrentMenu newMenu){
-        switch (newMenu){
+    private void changeMenu(CurrentMenu newMenu) {
+        switch (newMenu) {
             case MAIN:
-                menuState = MenuState.NEUTRAL;
+                menuStateEnum = MenuStateEnum.NEUTRAL;
                 break;
             case FOOD:
-                menuState = MenuState.FOOD_BURGER;
+                menuStateEnum = MenuStateEnum.FOOD_BURGER;
                 break;
         }
         currentMenu = newMenu;
     }
 
-    public void updateGameState(ActionPressed actionPressed){
-        switch (currentMenu){
+    public void updateGameState(ActionPressed actionPressed) {
+        if (eating) {
+            eating = false;
+        }
+
+        if (decliningToEat) {
+            decliningToEat = false;
+        }
+
+        switch (currentMenu) {
             case MAIN:
-                switch (actionPressed){
+                switch (actionPressed) {
                     case A:
-                        currentlySelected ++;
-                        if (currentlySelected > 7){
+                        currentlySelected++;
+                        if (currentlySelected > 7) {
                             currentlySelected = 0;
                         }
                         break;
                     case B:
                         if (currentlySelected < 7) {
-                            changeMenu(CurrentMenu.VALUES[currentlySelected+2]);
+                            changeMenu(CurrentMenu.VALUES[currentlySelected + 2]);
                         }
                     case C:
                         break;
                 }
                 break;
             case FOOD:
-                switch (actionPressed){
+                switch (actionPressed) {
                     case A:
-                        if (menuState == MenuState.FOOD_BURGER){
-                            menuState = MenuState.FOOD_SNACK;
+                        if (menuStateEnum == MenuStateEnum.FOOD_BURGER) {
+                            menuStateEnum = MenuStateEnum.FOOD_SNACK;
+                        } else {
+                            menuStateEnum = MenuStateEnum.FOOD_BURGER;
                         }
                         break;
                     case B:
+                        if (hunger < 4) {
+                            eating = true;
+                            hunger++;
+                        } else {
+                            decliningToEat = true;
+                        }
+                        changeMenu(CurrentMenu.MAIN);
                         break;
                     case C:
                         changeMenu(CurrentMenu.MAIN);
@@ -58,6 +85,6 @@ public class Game {
     }
 
     public GameState getGameState() {
-        return new GameState(currentlySelected, currentMenu, menuState);
+        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat));
     }
 }

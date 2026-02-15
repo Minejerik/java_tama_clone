@@ -1,0 +1,6 @@
+package dev.minejerik.tama.records;
+
+import dev.minejerik.tama.enums.MenuStateEnum;
+
+public record MenuState(MenuStateEnum menuStateEnum, boolean Alert, boolean Eating, boolean decliningToEat) {
+}

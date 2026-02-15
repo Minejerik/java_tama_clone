@@ -2,5 +2,14 @@ package enums;
 
 public enum CurrentMenu {
     MAIN,
-    FOOD
+    CLOCK,
+    FOOD,
+    LIGHT,
+    GAME,
+    MEDICINE,
+    CLEAN,
+    SCALE,
+    SCOLD;
+
+    public final static CurrentMenu[] VALUES = CurrentMenu.values();
 }

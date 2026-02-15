@@ -1,3 +1,5 @@
+import enums.ActionPressed;
+
 import java.util.Scanner;
 
 public class TextDisplay extends Display {
@@ -26,15 +28,40 @@ public class TextDisplay extends Display {
         System.out.println("=                   =");
         System.out.printf ("=   %s   %s   %s   %s   =%n", options[4], options[5], options[6], options[7]);
         System.out.println("=====================");
+        System.out.println(gameState.currentMenu());
     }
 
-    public void getInput(){
+    public ActionPressed getInput(){
+        String inputGiven = "";
+        do {
+            System.out.print("What button? (A/B/C): ");
+            inputGiven = input.nextLine();
+        } while (!(inputGiven.equalsIgnoreCase("A") || inputGiven.equalsIgnoreCase("B") || inputGiven.equalsIgnoreCase("C")));
 
+        if (inputGiven.equalsIgnoreCase("a")){
+            return ActionPressed.A;
+        } else if (inputGiven.equalsIgnoreCase("b")) {
+            return ActionPressed.B;
+        } else {
+            return ActionPressed.C;
+        }
     }
 
     @Override
     public void startGame() {
         GameState gameState = this.game.getGameState();
         printGame(gameState);
+        ActionPressed action = getInput();
+        game.updateGameState(action);
+        runGame();
+    }
+
+    public void runGame(){
+        while (true){
+            GameState gameState = this.game.getGameState();
+            printGame(gameState);
+            ActionPressed action = getInput();
+            game.updateGameState(action);
+        }
     }
 }

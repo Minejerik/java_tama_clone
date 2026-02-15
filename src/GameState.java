@@ -1,2 +1,4 @@
-public record GameState(int currentSelected) {
+import enums.CurrentMenu;
+
+public record GameState(int currentSelected, CurrentMenu currentMenu) {
 }

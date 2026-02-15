@@ -15,6 +15,9 @@ public class Game {
     boolean alert = false;
     boolean decliningToEat = false;
 
+    boolean lightOn = true;
+    boolean sleeping = false;
+
     int hunger = 0;
     int happy = 0;
     int discipline = 0;
@@ -27,6 +30,13 @@ public class Game {
                 break;
             case FOOD:
                 menuStateEnum = MenuStateEnum.FOOD_BURGER;
+                break;
+            case LIGHT:
+                if (lightOn) {
+                    menuStateEnum = MenuStateEnum.LIGHT_ON;
+                } else {
+                    menuStateEnum = MenuStateEnum.LIGHT_OFF;
+                }
                 break;
         }
         currentMenu = newMenu;
@@ -80,11 +90,29 @@ public class Game {
                         changeMenu(CurrentMenu.MAIN);
                         break;
                 }
+            case LIGHT:
+                switch (actionPressed) {
+                    case A:
+                        if (menuStateEnum == MenuStateEnum.LIGHT_ON) {
+                            menuStateEnum = MenuStateEnum.LIGHT_OFF;
+                        } else {
+                            menuStateEnum = MenuStateEnum.LIGHT_ON;
+                        }
+                        break;
+                    case B:
+                        lightOn = menuStateEnum == MenuStateEnum.LIGHT_ON;
+                        changeMenu(CurrentMenu.MAIN);
+                        break;
+                    case C:
+                        changeMenu(CurrentMenu.MAIN);
+                        break;
+
+                }
 
         }
     }
 
     public GameState getGameState() {
-        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat));
+        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping));
     }
 }

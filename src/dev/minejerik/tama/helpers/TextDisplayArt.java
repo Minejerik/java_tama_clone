@@ -9,30 +9,49 @@ public class TextDisplayArt {
         MenuStateEnum menuStateEnum = gameState.menuState().menuStateEnum();
         switch (gameState.currentMenu()) {
             case MAIN:
-                if (gameState.menuState().Eating()) {
+                if (gameState.menuState().lightOn()) {
+
+                    if (gameState.menuState().Eating()) {
+                        return """
+                                =                   =
+                                =   mmm yummyy      =
+                                =                   =
+                                =         \\ /       =
+                                =         ₍^. .^₎⟆  =
+                                """;
+                    } else if (gameState.menuState().decliningToEat()) {
+                        return """
+                                =                   =
+                                =  im not hungry    =
+                                =                   =
+                                =         \\ /       =
+                                =         ₍^. .^₎⟆  =
+                                """;
+                    } else if (gameState.menuState().sleeping()) {
+                        return """
+                                =                   =
+                                =   honk mimimi     =
+                                =                   =
+                                =         \\ /       =
+                                =         ₍^. .^₎⟆  =
+                                """;
+                    }
                     return """
                             =                   =
-                            =   mmm yummyy      =
                             =                   =
-                            =         \\ /       =
+                            =                   =
+                            =                   =
                             =         ₍^. .^₎⟆  =
                             """;
-                } else if (gameState.menuState().decliningToEat()) {
+                } else {
                     return """
                             =                   =
                             =                   =
                             =                   =
                             =                   =
-                            =         ₍^. .^₎⟆  =
+                            =                   =
                             """;
                 }
-                return """
-                        =                   =
-                        =                   =
-                        =                   =
-                        =                   =
-                        =         ₍^. .^₎⟆  =
-                        """;
             case FOOD:
                 switch (menuStateEnum) {
                     case FOOD_BURGER:
@@ -51,6 +70,27 @@ public class TextDisplayArt {
                                 =    -->    snack   =
                                 =                   =
                                 """;
+
+                }
+            case LIGHT:
+                switch (menuStateEnum) {
+                    case LIGHT_ON:
+                        return """
+                                =                   =
+                                =    -->    on      =
+                                =                   =
+                                =           off     =
+                                =                   =
+                                """;
+                    case LIGHT_OFF:
+                        return """
+                                =                   =
+                                =           on      =
+                                =                   =
+                                =    -->    off     =
+                                =                   =
+                                """;
+
 
                 }
 

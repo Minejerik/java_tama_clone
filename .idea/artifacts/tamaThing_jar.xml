@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="tamaThing:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/tamaThing_jar</output-path>
+    <root id="archive" name="tamaThing.jar">
+      <element id="module-output" name="tamaThing" />
+    </root>
+  </artifact>
+</component>

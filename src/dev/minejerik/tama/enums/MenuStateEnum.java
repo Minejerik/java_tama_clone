@@ -3,5 +3,7 @@ package dev.minejerik.tama.enums;
 public enum MenuStateEnum {
     NEUTRAL,
     FOOD_BURGER,
-    FOOD_SNACK
+    FOOD_SNACK,
+    LIGHT_ON,
+    LIGHT_OFF,
 }

@@ -81,7 +81,7 @@ public class Game {
                 alertReason = AlertReason.DEAD;
             }
 
-            if (random > 5) {
+            if (random > 5 && random != 9) {
                 if (hunger > 1) {
                     hunger--;
                     poop = true;
@@ -225,15 +225,28 @@ public class Game {
                         }
                         break;
                     case B:
-                        if (hunger < 4) {
-                            eating = true;
-                            hunger++;
-                            if (alertReason == AlertReason.NO_HUNGER) {
-                                alert = false;
-                                alertReason = AlertReason.NOTHING;
+                        if (menuStateEnum == MenuStateEnum.FOOD_BURGER) {
+                            if (hunger < 4) {
+                                eating = true;
+                                hunger++;
+                                if (alertReason == AlertReason.NO_HUNGER) {
+                                    alert = false;
+                                    alertReason = AlertReason.NOTHING;
+                                }
+                            } else {
+                                decliningToEat = true;
                             }
-                        } else {
-                            decliningToEat = true;
+                        } else if (menuStateEnum == MenuStateEnum.FOOD_SNACK) {
+                            if (happy < 4) {
+                                eating = true;
+                                happy++;
+                                if (alertReason == AlertReason.NO_HAPPY) {
+                                    alert = false;
+                                    alertReason = AlertReason.NOTHING;
+                                }
+                            } else {
+                                decliningToEat = true;
+                            }
                         }
                         changeMenu(CurrentMenu.MAIN);
                         break;

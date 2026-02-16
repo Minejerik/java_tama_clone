@@ -18,6 +18,7 @@ public class Game {
 
     boolean eating = false;
     boolean medicated = false;
+    boolean cleaned = false;
     boolean refusingMedication = false;
     boolean alert = false;
     boolean decliningToEat = false;
@@ -26,8 +27,8 @@ public class Game {
     boolean lightOn = true;
     boolean sleeping = false;
 
-    int sickCount = 2;
-    boolean sick = true;
+    int sickCount = 0;
+    boolean sick = false;
     boolean poop = false;
 
     int ailmentTimer = 0; // when at 3, dead :broken_heart:
@@ -54,6 +55,7 @@ public class Game {
 
         if (ailmentTimer > 3) {
             dead = true;
+            alert = true;
         }
 
         if (random > 4) {
@@ -110,11 +112,18 @@ public class Game {
                 break;
             case MEDICINE:
                 menuStateEnum = MenuStateEnum.MEDICINE_NEUTRAL;
+            case CLEAN:
+                menuStateEnum = MenuStateEnum.CLEAN_NEUTRAL;
         }
         currentMenu = newMenu;
     }
 
     public void updateGameState(ActionPressed actionPressed) {
+        if (dead) {
+            changeMenu(CurrentMenu.DEAD);
+            return;
+        }
+
         if (eating) {
             eating = false;
         }
@@ -129,6 +138,10 @@ public class Game {
 
         if (refusingMedication) {
             refusingMedication = false;
+        }
+
+        if (cleaned) {
+            cleaned = false;
         }
 
         switch (currentMenu) {
@@ -274,8 +287,28 @@ public class Game {
                             } else {
                                 refusingMedication = true;
                             }
+                            changeMenu(CurrentMenu.MAIN);
                         }
+                        break;
+                    case C:
                         changeMenu(CurrentMenu.MAIN);
+                }
+                break;
+            case CLEAN:
+                switch (actionPressed) {
+                    case A:
+                        if (menuStateEnum == MenuStateEnum.CLEAN_NEUTRAL) {
+                            menuStateEnum = MenuStateEnum.CLEAN_DUCK;
+                        } else {
+                            menuStateEnum = MenuStateEnum.CLEAN_NEUTRAL;
+                        }
+                        break;
+                    case B:
+                        if (menuStateEnum == MenuStateEnum.CLEAN_DUCK) {
+                            cleaned = true;
+                            poop = false;
+                            changeMenu(CurrentMenu.MAIN);
+                        }
                         break;
                     case C:
                         changeMenu(CurrentMenu.MAIN);
@@ -286,7 +319,7 @@ public class Game {
 
     public GameState getGameState() {
         return new GameState(currentlySelected, currentMenu, new MenuState(
-                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication
+                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication, cleaned
         ));
     }
 }

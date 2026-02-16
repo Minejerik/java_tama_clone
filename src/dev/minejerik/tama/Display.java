@@ -18,12 +18,9 @@ public abstract class Display {
     }
 
     public void startChecking() {
-        final Runnable checker = new Runnable() {
-            @Override
-            public void run() {
-                PeriodicUpdate periodicUpdate = game.updatePeriodic();
-                periodicResult(periodicUpdate);
-            }
+        final Runnable checker = () -> {
+            PeriodicUpdate periodicUpdate = game.updatePeriodic();
+            periodicResult(periodicUpdate);
         };
         scheduler.scheduleAtFixedRate(checker, 30, 30, TimeUnit.SECONDS);
     }

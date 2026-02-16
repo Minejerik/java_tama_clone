@@ -27,6 +27,9 @@ public class TextDisplayArt {
         } else if (menuState.refusingMedication()) {
             speaking = true;
             speech = "im not sick";
+        } else if (menuState.cleaned()) {
+            speaking = true;
+            speech = "ty for clean";
         }
 
         if (speaking) {
@@ -168,6 +171,36 @@ public class TextDisplayArt {
                                 """;
                 }
                 break;
+            case CLEAN:
+                switch (menuStateEnum) {
+                    case CLEAN_NEUTRAL:
+                        return """
+                                =                   =
+                                =          ----|    =
+                                =          ‾‾| |    =
+                                =           /   \\   =
+                                =           \\___/   =
+                                """;
+                    case CLEAN_DUCK:
+                        return """
+                                =                   =
+                                =          ----|    =
+                                =          ‾‾| |    =
+                                =    -->    /   \\   =
+                                =           \\___/   =
+                                """;
+                }
+                break;
+            case SCALE:
+                break;
+            case DEAD:
+                return """
+                        =        RIP        =
+                        =   tama has died   =
+                        =  restart =        =
+                        =          new tama =
+                        =  tyy for playing  =
+                        """;
             case null, default:
                 return String.format("smth fucked up </3%n%s doesn't exist yet%nkill minejerik for this%npress c to get back%n", gameState.currentMenu());
         }

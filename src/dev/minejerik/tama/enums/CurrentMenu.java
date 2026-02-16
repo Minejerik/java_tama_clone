@@ -9,7 +9,7 @@ public enum CurrentMenu {
     MEDICINE,
     CLEAN,
     SCALE,
-    SCOLD;
-
+    SCOLD,
+    DEAD;
     public final static CurrentMenu[] VALUES = CurrentMenu.values();
 }

@@ -18,5 +18,7 @@ public enum MenuStateEnum {
     SCALE_NORMAL,
     SCALE_DISCIPLINE,
     SCALE_HUNGER,
-    SCALE_HAPPY
+    SCALE_HAPPY,
+    SCOLD_NEUTRAL,
+    SCOLD_SCOLD
 }

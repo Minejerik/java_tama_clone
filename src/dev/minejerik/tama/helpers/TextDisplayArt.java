@@ -228,6 +228,26 @@ public class TextDisplayArt {
 
                 }
                 break;
+            case SCOLD:
+                switch (menuStateEnum) {
+                    case SCOLD_NEUTRAL:
+                        return """
+                                =                   =
+                                =            /‾‾\\   =
+                                =            \\__/   =
+                                =            /      =
+                                =                   =
+                                """;
+                    case SCOLD_SCOLD:
+                        return """
+                                =                   =
+                                =            /‾‾\\   =
+                                =   -->      \\__/   =
+                                =            /      =
+                                =                   =
+                                """;
+                }
+                break;
             case DEAD:
                 return """
                         =        RIP        =

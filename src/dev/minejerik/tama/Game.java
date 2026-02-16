@@ -35,6 +35,7 @@ public class Game {
     int sickCount = 0;
     boolean sick = false;
     boolean poop = false;
+    boolean scolded = false;
 
     int ailmentTimer = 0; // when at 3, dead :broken_heart:
 
@@ -70,7 +71,6 @@ public class Game {
         }
 
         if (!sleeping) {
-
             if (poop || sick || hunger == 0 || happy == 0) {
                 ailmentTimer++;
             }
@@ -81,7 +81,7 @@ public class Game {
                 alertReason = AlertReason.DEAD;
             }
 
-            if (random > 4) {
+            if (random > 5) {
                 if (hunger > 1) {
                     hunger--;
                     poop = true;
@@ -92,13 +92,18 @@ public class Game {
                     alert = true;
                     alertReason = AlertReason.NO_HUNGER;
                 }
-            } else {
+            } else if (random < 5) {
                 if (happy > 1) {
                     happy--;
                 }
                 if (happy == 0) {
                     alert = true;
                     alertReason = AlertReason.NO_HAPPY;
+                }
+            } else {
+                if (discipline != 4) {
+                    alert = true;
+                    alertReason = AlertReason.TROLL;
                 }
             }
 
@@ -151,6 +156,9 @@ public class Game {
             case SCALE:
                 menuStateEnum = MenuStateEnum.SCALE_NORMAL;
                 break;
+            case SCOLD:
+                menuStateEnum = MenuStateEnum.SCOLD_NEUTRAL;
+                break;
         }
         currentMenu = newMenu;
     }
@@ -168,6 +176,10 @@ public class Game {
 
         if (eating) {
             eating = false;
+        }
+
+        if (scolded) {
+            scolded = false;
         }
 
         if (decliningToEat) {
@@ -391,12 +403,37 @@ public class Game {
                         break;
                 }
                 break;
+            case SCOLD:
+                switch (actionPressed) {
+                    case A:
+                        if (menuStateEnum == MenuStateEnum.SCOLD_NEUTRAL) {
+                            menuStateEnum = MenuStateEnum.SCOLD_SCOLD;
+                        } else {
+                            menuStateEnum = MenuStateEnum.SCOLD_NEUTRAL;
+                        }
+                        break;
+                    case B:
+                        if (menuStateEnum == MenuStateEnum.SCOLD_SCOLD) {
+                            if (discipline != 4) {
+                                discipline++;
+                            }
+                            scolded = true;
+                            if (alert && alertReason == AlertReason.TROLL) {
+                                alert = false;
+                                alertReason = AlertReason.NOTHING;
+                            }
+                            changeMenu(CurrentMenu.MAIN);
+                        }
+                        break;
+                    case C:
+                        changeMenu(CurrentMenu.MAIN);
+                }
         }
     }
 
     public GameState getGameState() {
         return new GameState(currentlySelected, currentMenu, new MenuState(
-                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication, cleaned, new Stats(hunger, happy, discipline, age)
+                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication, cleaned, new Stats(hunger, happy, discipline, age), scolded
         ));
     }
 }

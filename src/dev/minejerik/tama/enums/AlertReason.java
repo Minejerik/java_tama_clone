@@ -6,5 +6,6 @@ public enum AlertReason {
     SICK,
     NO_HAPPY,
     NO_HUNGER,
-    DEAD
+    DEAD,
+    TROLL
 }

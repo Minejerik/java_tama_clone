@@ -8,5 +8,7 @@ public enum MenuStateEnum {
     LIGHT_OFF,
     GAME_NEUTRAL,
     GAME_CELEBRATE,
-    GAME_SAD
+    GAME_SAD,
+    GAME_WIN,
+    GAME_LOSS
 }

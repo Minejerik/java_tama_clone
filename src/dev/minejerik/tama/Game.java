@@ -5,11 +5,16 @@ import dev.minejerik.tama.enums.CurrentMenu;
 import dev.minejerik.tama.enums.MenuStateEnum;
 import dev.minejerik.tama.records.GameState;
 import dev.minejerik.tama.records.MenuState;
+import dev.minejerik.tama.records.PeriodicUpdate;
+
+import java.util.Random;
 
 public class Game {
     int currentlySelected = -1;
     CurrentMenu currentMenu = CurrentMenu.MAIN;
     MenuStateEnum menuStateEnum = MenuStateEnum.NEUTRAL;
+
+    Random randomNumber = new Random();
 
     boolean eating = false;
     boolean alert = false;
@@ -22,10 +27,19 @@ public class Game {
     int happy = 0;
     int discipline = 0;
 
-    byte gameNum1 = 0;
-    byte gameNum2 = 0;
+    int gameNum1 = 0;
+    int gameNum2 = 0;
+    int gameWinCount = 0;
     byte gameCount = 0;
     boolean gameShow = false;
+    boolean playingGame = true;
+    boolean gameWin = false;
+    boolean gameOver = false;
+
+    public PeriodicUpdate updatePeriodic() {
+        alert = true;
+        return new PeriodicUpdate(alert);
+    }
 
 
     private void changeMenu(CurrentMenu newMenu) {
@@ -45,6 +59,13 @@ public class Game {
                 break;
             case GAME:
                 menuStateEnum = MenuStateEnum.GAME_NEUTRAL;
+                gameWinCount = 0;
+                gameCount = 0;
+                gameNum1 = randomNumber.nextInt(1, 9);
+                gameNum2 = randomNumber.nextInt(1, 9);
+                if (gameNum1 == gameNum2) {
+                    gameNum2 = 3;
+                }
                 break;
         }
         currentMenu = newMenu;
@@ -120,13 +141,64 @@ public class Game {
             case GAME:
                 switch (actionPressed) {
                     case A:
+                        if (gameOver) {
+                            changeMenu(CurrentMenu.MAIN);
+                        }
+                        if (playingGame) {
+                            gameWin = gameNum1 > gameNum2;
+                            playingGame = false;
+                            gameShow = true;
+                        } else {
+                            gameShow = false;
+                            playingGame = true;
+                            menuStateEnum = MenuStateEnum.GAME_NEUTRAL;
+                        }
                         break;
                     case B:
+                        if (gameOver) {
+                            changeMenu(CurrentMenu.MAIN);
+                        }
+                        if (playingGame) {
+                            gameWin = gameNum1 < gameNum2;
+                            playingGame = false;
+                            gameShow = true;
+                        } else {
+                            gameShow = false;
+                            playingGame = true;
+                            menuStateEnum = MenuStateEnum.GAME_NEUTRAL;
+                        }
                         break;
                     case C:
                         changeMenu(CurrentMenu.MAIN);
                         break;
+                }
 
+                if (playingGame) {
+                    gameNum1 = randomNumber.nextInt(1, 9);
+                    gameNum2 = randomNumber.nextInt(1, 9);
+                    if (gameNum1 == gameNum2) {
+                        gameNum2 = 3;
+                    }
+                } else {
+                    if (gameWin) {
+                        menuStateEnum = MenuStateEnum.GAME_CELEBRATE;
+                        gameWinCount += 1;
+                    } else {
+                        menuStateEnum = MenuStateEnum.GAME_SAD;
+                    }
+                    gameCount += 1;
+                }
+
+                if (gameCount > 4) {
+                    if (gameWinCount >= 3) {
+                        menuStateEnum = MenuStateEnum.GAME_WIN;
+                        if (happy < 4) {
+                            happy++;
+                        }
+                    } else {
+                        menuStateEnum = MenuStateEnum.GAME_LOSS;
+                    }
+                    gameOver = true;
                 }
 
                 break;
@@ -134,6 +206,6 @@ public class Game {
     }
 
     public GameState getGameState() {
-        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow));
+        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount));
     }
 }

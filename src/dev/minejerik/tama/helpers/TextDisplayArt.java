@@ -93,33 +93,52 @@ public class TextDisplayArt {
                 }
                 break;
             case GAME:
-                String output = String.format("=        %d/5        =%n", gameState.menuState().gameCount() + 1);
-                output += String.format("=   %d           %s   =%n", gameState.menuState().gameNum1(), gameState.menuState().gameShow() ? gameState.menuState().gameNum2() : "?");
-
                 switch (menuStateEnum) {
-                    case GAME_NEUTRAL:
-                        output += """
+                    case GAME_NEUTRAL, GAME_CELEBRATE, GAME_SAD:
+                        String output = String.format("=        %d/5        =%n", gameState.menuState().gameCount() + 1);
+                        output += String.format("=   %d           %s   =%n", gameState.menuState().gameNum1(), gameState.menuState().gameShow() ? gameState.menuState().gameNum2() : "?");
+
+                        switch (menuStateEnum) {
+                            case GAME_NEUTRAL:
+                                output += """
+                                        =                   =
+                                        =                   =
+                                        =      ₍^. .^₎⟆     =
+                                        """;
+                                break;
+                            case GAME_CELEBRATE:
+                                output += """
+                                        =        :))        =
+                                        =      ₍^. .^₎⟆     =
+                                        =                   =
+                                        """;
+                                break;
+                            case GAME_SAD:
+                                output += """
+                                        =                   =
+                                        =        :((        =
+                                        =      ₍^. .^₎⟆     =
+                                        """;
+                                break;
+                        }
+                        return output;
+                    case GAME_WIN:
+                        return String.format("""
                                 =                   =
+                                =        %d/5       =
+                                =      +1 happy     =
                                 =                   =
                                 =      ₍^. .^₎⟆     =
-                                """;
-                        break;
-                    case GAME_CELEBRATE:
-                        output += """
-                                =        :))        =
-                                =      ₍^. .^₎⟆     =
+                                """, gameState.menuState().gameWinCount());
+                    case GAME_LOSS:
+                        return String.format("""
                                 =                   =
-                                """;
-                        break;
-                    case GAME_SAD:
-                        output += """
+                                =        %d/5       =
                                 =                   =
                                 =        :((        =
                                 =      ₍^. .^₎⟆     =
-                                """;
-                        break;
+                                """, gameState.menuState().gameWinCount());
                 }
-                return output;
 
             case null, default:
                 return String.format("smth fucked up </3%n%s doesn't exist yet%nkill minejerik for this%npress c to get back%n", gameState.currentMenu());

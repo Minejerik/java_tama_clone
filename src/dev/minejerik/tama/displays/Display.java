@@ -18,6 +18,10 @@ public abstract class Display {
         startChecking();
     }
 
+    public void close() {
+        scheduler.shutdownNow();
+    }
+
     public void startChecking() {
         final Runnable checker = () -> {
             PeriodicUpdate periodicUpdate = game.updatePeriodic();

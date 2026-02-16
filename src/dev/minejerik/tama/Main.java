@@ -6,8 +6,9 @@ import dev.minejerik.tama.displays.TextDisplay;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Game game = new Game();
-        TextDisplay display = new TextDisplay(game);
-        display.startGame();
+//        Game game = new Game();
+//        TextDisplay display = new TextDisplay(game);
+//        display.startGame();
+        Bot.main(args);
     }
 }

@@ -203,12 +203,12 @@ public class Game {
                 switch (actionPressed) {
                     case A:
                         currentlySelected++;
-                        if (currentlySelected > 7) {
+                        if (currentlySelected > 6) {
                             currentlySelected = 0;
                         }
                         break;
                     case B:
-                        if (currentlySelected < 7 && !sleeping) {
+                        if (currentlySelected < 6 && !sleeping) {
                             changeMenu(CurrentMenu.VALUES[currentlySelected + 2]);
                         }
                     case C:

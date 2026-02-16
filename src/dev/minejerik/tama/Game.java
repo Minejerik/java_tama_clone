@@ -7,6 +7,7 @@ import dev.minejerik.tama.enums.MenuStateEnum;
 import dev.minejerik.tama.records.GameState;
 import dev.minejerik.tama.records.MenuState;
 import dev.minejerik.tama.records.PeriodicUpdate;
+import dev.minejerik.tama.records.Stats;
 
 import java.util.Random;
 
@@ -42,6 +43,7 @@ public class Game {
     int discipline = 0;
 
     int sleepCounter = 5; // time until sleeping, or until wake if sleeping is true
+    int age = 0;
 
     int gameNum1 = 0;
     int gameNum2 = 0;
@@ -58,6 +60,7 @@ public class Game {
         sleepCounter--;
         if (sleepCounter == 0) {
             if (sleeping) {
+                age++;
                 sleeping = false;
                 sleepCounter = 16;
             } else {
@@ -82,6 +85,8 @@ public class Game {
                 if (hunger > 1) {
                     hunger--;
                     poop = true;
+                    alert = true;
+                    alertReason = AlertReason.POOP;
                 }
                 if (hunger == 0) {
                     alert = true;
@@ -108,7 +113,6 @@ public class Game {
         return new PeriodicUpdate(alert);
     }
 
-
     private void changeMenu(CurrentMenu newMenu) {
         switch (newMenu) {
             case MAIN:
@@ -128,6 +132,10 @@ public class Game {
                 menuStateEnum = MenuStateEnum.GAME_NEUTRAL;
                 gameWinCount = 0;
                 gameCount = 0;
+                gameShow = false;
+                playingGame = true;
+                gameWin = false;
+                gameOver = false;
                 gameNum1 = randomNumber.nextInt(1, 10);
                 gameNum2 = randomNumber.nextInt(1, 10);
                 if (gameNum1 == gameNum2) {
@@ -136,13 +144,23 @@ public class Game {
                 break;
             case MEDICINE:
                 menuStateEnum = MenuStateEnum.MEDICINE_NEUTRAL;
+                break;
             case CLEAN:
                 menuStateEnum = MenuStateEnum.CLEAN_NEUTRAL;
+                break;
+            case SCALE:
+                menuStateEnum = MenuStateEnum.SCALE_NORMAL;
+                break;
         }
         currentMenu = newMenu;
     }
 
     public void updateGameState(ActionPressed actionPressed) {
+
+        if (sleeping) {
+            changeMenu(CurrentMenu.MAIN);
+        }
+
         if (dead) {
             changeMenu(CurrentMenu.DEAD);
             return;
@@ -178,7 +196,7 @@ public class Game {
                         }
                         break;
                     case B:
-                        if (currentlySelected < 7) {
+                        if (currentlySelected < 7 && !sleeping) {
                             changeMenu(CurrentMenu.VALUES[currentlySelected + 2]);
                         }
                     case C:
@@ -283,7 +301,7 @@ public class Game {
                     gameCount += 1;
                 }
 
-                if (gameCount > 4) {
+                if (gameCount == 5) {
                     if (gameWinCount >= 3) {
                         menuStateEnum = MenuStateEnum.GAME_WIN;
                         if (happy < 4) {
@@ -298,7 +316,6 @@ public class Game {
                     }
                     gameOver = true;
                 }
-
                 break;
             case MEDICINE:
                 switch (actionPressed) {
@@ -356,12 +373,30 @@ public class Game {
                         changeMenu(CurrentMenu.MAIN);
                 }
                 break;
+            case SCALE:
+                switch (actionPressed) {
+                    case A, B:
+                        if (menuStateEnum == MenuStateEnum.SCALE_NORMAL) {
+                            menuStateEnum = MenuStateEnum.SCALE_DISCIPLINE;
+                        } else if (menuStateEnum == MenuStateEnum.SCALE_DISCIPLINE) {
+                            menuStateEnum = MenuStateEnum.SCALE_HUNGER;
+                        } else if (menuStateEnum == MenuStateEnum.SCALE_HUNGER) {
+                            menuStateEnum = MenuStateEnum.SCALE_HAPPY;
+                        } else if (menuStateEnum == MenuStateEnum.SCALE_HAPPY) {
+                            menuStateEnum = MenuStateEnum.SCALE_NORMAL;
+                        }
+                        break;
+                    case C:
+                        changeMenu(CurrentMenu.MAIN);
+                        break;
+                }
+                break;
         }
     }
 
     public GameState getGameState() {
         return new GameState(currentlySelected, currentMenu, new MenuState(
-                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication, cleaned
+                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication, cleaned, new Stats(hunger, happy, discipline, age)
         ));
     }
 }

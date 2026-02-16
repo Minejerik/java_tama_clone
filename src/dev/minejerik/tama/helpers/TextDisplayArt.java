@@ -12,7 +12,7 @@ public class TextDisplayArt {
 
         MenuState menuState = gameState.menuState();
 
-        if (menuState.Eating()) {
+        if (menuState.eating()) {
             speaking = true;
             speech = "mmm yummyy";
         } else if (menuState.decliningToEat()) {
@@ -192,6 +192,41 @@ public class TextDisplayArt {
                 }
                 break;
             case SCALE:
+                switch (menuStateEnum) {
+                    case SCALE_NORMAL:
+                        return String.format("""
+                                =                   =
+                                =                   =
+                                =  AGE: %-4s Years  =
+                                =                   =
+                                =                   =
+                                """, gameState.menuState().stats().age());
+                    case SCALE_DISCIPLINE:
+                        return String.format("""
+                                =                   =
+                                =   DISCIPLINE____  =
+                                =   |%-12s|  =
+                                =   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾  =
+                                =                   =
+                                """, "===".repeat(gameState.menuState().stats().discipline()));
+                    case SCALE_HUNGER:
+                        return String.format("""
+                                =                   =
+                                =  HUNGER           =
+                                =  %-16s =
+                                =                   =
+                                =                   =
+                                """, "(*) ".repeat(gameState.menuState().stats().hunger()) + "( ) ".repeat(4 - gameState.menuState().stats().hunger()));
+                    case SCALE_HAPPY:
+                        return String.format("""
+                                =                   =
+                                =  HAPPY            =
+                                =  %-16s =
+                                =                   =
+                                =                   =
+                                """, "(*) ".repeat(gameState.menuState().stats().happiness()) + "( ) ".repeat(4 - gameState.menuState().stats().happiness()));
+
+                }
                 break;
             case DEAD:
                 return """
@@ -202,7 +237,7 @@ public class TextDisplayArt {
                         =  tyy for playing  =
                         """;
             case null, default:
-                return String.format("smth fucked up </3%n%s doesn't exist yet%nkill minejerik for this%npress c to get back%n", gameState.currentMenu());
+                return String.format("smth fucked up </3%n%s doesn't exist yet%nkill minejerik for this%n%n", gameState.currentMenu() + String.valueOf(gameState.menuState().menuStateEnum()));
         }
         return "";
     }

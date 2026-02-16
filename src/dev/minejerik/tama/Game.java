@@ -1,6 +1,7 @@
 package dev.minejerik.tama;
 
 import dev.minejerik.tama.enums.ActionPressed;
+import dev.minejerik.tama.enums.AlertReason;
 import dev.minejerik.tama.enums.CurrentMenu;
 import dev.minejerik.tama.enums.MenuStateEnum;
 import dev.minejerik.tama.records.GameState;
@@ -16,6 +17,7 @@ public class Game {
 
     Random randomNumber = new Random();
 
+
     boolean eating = false;
     boolean medicated = false;
     boolean cleaned = false;
@@ -23,6 +25,8 @@ public class Game {
     boolean alert = false;
     boolean decliningToEat = false;
     boolean dead = false;
+
+    AlertReason alertReason = AlertReason.NOTHING;
 
     boolean lightOn = true;
     boolean sleeping = false;
@@ -37,6 +41,8 @@ public class Game {
     int happy = 0;
     int discipline = 0;
 
+    int sleepCounter = 5; // time until sleeping, or until wake if sleeping is true
+
     int gameNum1 = 0;
     int gameNum2 = 0;
     int gameWinCount = 0;
@@ -49,38 +55,56 @@ public class Game {
     public PeriodicUpdate updatePeriodic() {
         int random = randomNumber.nextInt(10);
 
-        if (poop || sick || hunger == 0 || happy == 0) {
-            ailmentTimer++;
-        }
-
-        if (ailmentTimer > 3) {
-            dead = true;
-            alert = true;
-        }
-
-        if (random > 4) {
-            if (hunger > 1) {
-                hunger--;
-                poop = true;
+        sleepCounter--;
+        if (sleepCounter == 0) {
+            if (sleeping) {
+                sleeping = false;
+                sleepCounter = 16;
+            } else {
+                sleeping = true;
+                sleepCounter = 8;
             }
-            if (hunger == 0) {
+        }
+
+        if (!sleeping) {
+
+            if (poop || sick || hunger == 0 || happy == 0) {
+                ailmentTimer++;
+            }
+
+            if (ailmentTimer > 3) {
+                dead = true;
                 alert = true;
+                alertReason = AlertReason.DEAD;
             }
-        } else {
-            if (happy > 1) {
-                happy--;
+
+            if (random > 4) {
+                if (hunger > 1) {
+                    hunger--;
+                    poop = true;
+                }
+                if (hunger == 0) {
+                    alert = true;
+                    alertReason = AlertReason.NO_HUNGER;
+                }
+            } else {
+                if (happy > 1) {
+                    happy--;
+                }
+                if (happy == 0) {
+                    alert = true;
+                    alertReason = AlertReason.NO_HAPPY;
+                }
             }
-            if (happy == 0) {
+
+            if (random == 9) {
+                sick = true;
+                sickCount = randomNumber.nextInt(1, 4);
                 alert = true;
+                alertReason = AlertReason.SICK;
             }
-        }
 
-        if (random == 9) {
-            sick = true;
-            sickCount = randomNumber.nextInt(1, 4);
-            alert = true;
         }
-
         return new PeriodicUpdate(alert);
     }
 
@@ -174,6 +198,10 @@ public class Game {
                         if (hunger < 4) {
                             eating = true;
                             hunger++;
+                            if (alertReason == AlertReason.NO_HUNGER) {
+                                alert = false;
+                                alertReason = AlertReason.NOTHING;
+                            }
                         } else {
                             decliningToEat = true;
                         }
@@ -240,8 +268,10 @@ public class Game {
                 if (playingGame) {
                     gameNum1 = randomNumber.nextInt(1, 9);
                     gameNum2 = randomNumber.nextInt(1, 9);
-                    if (gameNum1 == gameNum2) {
+                    if (gameNum1 == gameNum2 && gameNum1 != 3) {
                         gameNum2 = 3;
+                    } else if (gameNum1 == gameNum2) {
+                        gameNum2 = 5;
                     }
                 } else {
                     if (gameWin) {
@@ -258,6 +288,10 @@ public class Game {
                         menuStateEnum = MenuStateEnum.GAME_WIN;
                         if (happy < 4) {
                             happy++;
+                            if (alertReason == AlertReason.NO_HAPPY) {
+                                alert = false;
+                                alertReason = AlertReason.NOTHING;
+                            }
                         }
                     } else {
                         menuStateEnum = MenuStateEnum.GAME_LOSS;
@@ -283,6 +317,10 @@ public class Game {
                                 if (sickCount <= 0) {
                                     sickCount = 0;
                                     sick = false;
+                                    if (alertReason == AlertReason.SICK) {
+                                        alert = false;
+                                        alertReason = AlertReason.NOTHING;
+                                    }
                                 }
                             } else {
                                 refusingMedication = true;
@@ -307,6 +345,10 @@ public class Game {
                         if (menuStateEnum == MenuStateEnum.CLEAN_DUCK) {
                             cleaned = true;
                             poop = false;
+                            if (alertReason == AlertReason.POOP) {
+                                alert = false;
+                                alertReason = AlertReason.NOTHING;
+                            }
                             changeMenu(CurrentMenu.MAIN);
                         }
                         break;

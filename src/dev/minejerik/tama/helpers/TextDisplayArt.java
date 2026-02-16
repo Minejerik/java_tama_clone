@@ -137,7 +137,7 @@ public class TextDisplayArt {
                     case GAME_WIN:
                         return String.format("""
                                 =                   =
-                                =        %d/5       =
+                                =        %d/5        =
                                 =      +1 happy     =
                                 =                   =
                                 =      ₍^. .^₎⟆     =
@@ -145,7 +145,7 @@ public class TextDisplayArt {
                     case GAME_LOSS:
                         return String.format("""
                                 =                   =
-                                =        %d/5       =
+                                =        %d/5        =
                                 =                   =
                                 =        :((        =
                                 =      ₍^. .^₎⟆     =

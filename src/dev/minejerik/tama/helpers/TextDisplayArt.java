@@ -21,6 +21,12 @@ public class TextDisplayArt {
         } else if (menuState.sleeping()) {
             speaking = true;
             speech = "honk mimimi";
+        } else if (menuState.medicated()) {
+            speaking = true;
+            speech = "ty for meds";
+        } else if (menuState.refusingMedication()) {
+            speaking = true;
+            speech = "im not sick";
         }
 
         if (speaking) {
@@ -29,7 +35,10 @@ public class TextDisplayArt {
             output += String.format("=                   =%n");
         }
 
-        output += String.format("=                   =%n");
+        String ailments = gameState.menuState().poop() ? "<poop> " : "";
+        ailments += gameState.menuState().sick() ? "<sick>" : "";
+
+        output += String.format("= %-17s =%n", ailments);
 
         output += speaking ? String.format("=         \\ /       =%n") : String.format("=                   =%n");
         output += String.format("=         ₍^. .^₎⟆  =%n");
@@ -139,7 +148,26 @@ public class TextDisplayArt {
                                 =      ₍^. .^₎⟆     =
                                 """, gameState.menuState().gameWinCount());
                 }
-
+            case MEDICINE:
+                switch (menuStateEnum) {
+                    case MEDICINE_NEUTRAL:
+                        return """
+                                =                   =
+                                =             _|_   =
+                                =             | |   =
+                                =             ‾|‾   =
+                                =              ‾    =
+                                """;
+                    case MEDICINE_SHOT:
+                        return """
+                                =                   =
+                                =             _|_   =
+                                =       -->   | |   =
+                                =             ‾|‾   =
+                                =              ‾    =
+                                """;
+                }
+                break;
             case null, default:
                 return String.format("smth fucked up </3%n%s doesn't exist yet%nkill minejerik for this%npress c to get back%n", gameState.currentMenu());
         }

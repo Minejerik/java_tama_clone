@@ -17,11 +17,20 @@ public class Game {
     Random randomNumber = new Random();
 
     boolean eating = false;
+    boolean medicated = false;
+    boolean refusingMedication = false;
     boolean alert = false;
     boolean decliningToEat = false;
+    boolean dead = false;
 
     boolean lightOn = true;
     boolean sleeping = false;
+
+    int sickCount = 2;
+    boolean sick = true;
+    boolean poop = false;
+
+    int ailmentTimer = 0; // when at 3, dead :broken_heart:
 
     int hunger = 0;
     int happy = 0;
@@ -37,7 +46,39 @@ public class Game {
     boolean gameOver = false;
 
     public PeriodicUpdate updatePeriodic() {
-        alert = true;
+        int random = randomNumber.nextInt(10);
+
+        if (poop || sick || hunger == 0 || happy == 0) {
+            ailmentTimer++;
+        }
+
+        if (ailmentTimer > 3) {
+            dead = true;
+        }
+
+        if (random > 4) {
+            if (hunger > 1) {
+                hunger--;
+                poop = true;
+            }
+            if (hunger == 0) {
+                alert = true;
+            }
+        } else {
+            if (happy > 1) {
+                happy--;
+            }
+            if (happy == 0) {
+                alert = true;
+            }
+        }
+
+        if (random == 9) {
+            sick = true;
+            sickCount = randomNumber.nextInt(1, 4);
+            alert = true;
+        }
+
         return new PeriodicUpdate(alert);
     }
 
@@ -61,12 +102,14 @@ public class Game {
                 menuStateEnum = MenuStateEnum.GAME_NEUTRAL;
                 gameWinCount = 0;
                 gameCount = 0;
-                gameNum1 = randomNumber.nextInt(1, 9);
-                gameNum2 = randomNumber.nextInt(1, 9);
+                gameNum1 = randomNumber.nextInt(1, 10);
+                gameNum2 = randomNumber.nextInt(1, 10);
                 if (gameNum1 == gameNum2) {
                     gameNum2 = 3;
                 }
                 break;
+            case MEDICINE:
+                menuStateEnum = MenuStateEnum.MEDICINE_NEUTRAL;
         }
         currentMenu = newMenu;
     }
@@ -78,6 +121,14 @@ public class Game {
 
         if (decliningToEat) {
             decliningToEat = false;
+        }
+
+        if (medicated) {
+            medicated = false;
+        }
+
+        if (refusingMedication) {
+            refusingMedication = false;
         }
 
         switch (currentMenu) {
@@ -202,10 +253,40 @@ public class Game {
                 }
 
                 break;
+            case MEDICINE:
+                switch (actionPressed) {
+                    case A:
+                        if (menuStateEnum == MenuStateEnum.MEDICINE_NEUTRAL) {
+                            menuStateEnum = MenuStateEnum.MEDICINE_SHOT;
+                        } else {
+                            menuStateEnum = MenuStateEnum.MEDICINE_NEUTRAL;
+                        }
+                        break;
+                    case B:
+                        if (menuStateEnum == MenuStateEnum.MEDICINE_SHOT) {
+                            if (sick) {
+                                medicated = true;
+                                sickCount--;
+                                if (sickCount <= 0) {
+                                    sickCount = 0;
+                                    sick = false;
+                                }
+                            } else {
+                                refusingMedication = true;
+                            }
+                        }
+                        changeMenu(CurrentMenu.MAIN);
+                        break;
+                    case C:
+                        changeMenu(CurrentMenu.MAIN);
+                }
+                break;
         }
     }
 
     public GameState getGameState() {
-        return new GameState(currentlySelected, currentMenu, new MenuState(menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount));
+        return new GameState(currentlySelected, currentMenu, new MenuState(
+                menuStateEnum, alert, eating, decliningToEat, lightOn, sleeping, gameNum1, gameNum2, gameCount, gameShow, gameWinCount, poop, sick, medicated, refusingMedication
+        ));
     }
 }

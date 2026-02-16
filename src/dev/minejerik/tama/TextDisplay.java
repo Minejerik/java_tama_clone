@@ -24,7 +24,7 @@ public class TextDisplay extends Display {
             options[gameState.currentSelected()] = optionSelected.toUpperCase();
         }
         if (gameState.menuState().Alert()) {
-            options[7] = String.format("\033[47m%s\033[0m", options[7]);
+            options[7] = String.format("\033[47m\033[30m%s\033[0m", options[7]);
         }
 
         System.out.println("=====================");

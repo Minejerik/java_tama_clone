@@ -10,5 +10,7 @@ public enum MenuStateEnum {
     GAME_CELEBRATE,
     GAME_SAD,
     GAME_WIN,
-    GAME_LOSS
+    GAME_LOSS,
+    MEDICINE_NEUTRAL,
+    MEDICINE_SHOT
 }

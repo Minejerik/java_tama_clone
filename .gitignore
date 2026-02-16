@@ -4,6 +4,8 @@ out/
 !**/src/test/**/out/
 .kotlin
 
+src/dev/minejerik/tama/TOKEN.java
+
 ### Eclipse ###
 .apt_generated
 .classpath

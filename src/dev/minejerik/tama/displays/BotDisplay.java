@@ -1,5 +1,6 @@
-package dev.minejerik.tama;
+package dev.minejerik.tama.displays;
 
+import dev.minejerik.tama.Game;
 import dev.minejerik.tama.enums.ActionPressed;
 import dev.minejerik.tama.helpers.TextDisplayArt;
 import dev.minejerik.tama.records.GameState;
@@ -7,11 +8,11 @@ import dev.minejerik.tama.records.PeriodicUpdate;
 
 import java.util.Scanner;
 
-public class TextDisplay extends Display {
+public class BotDisplay extends Display {
 
     Scanner input = new Scanner(System.in);
 
-    public TextDisplay(Game gameGiven) {
+    public BotDisplay(Game gameGiven) {
         super(gameGiven);
     }
 

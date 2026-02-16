@@ -1,5 +1,6 @@
-package dev.minejerik.tama;
+package dev.minejerik.tama.displays;
 
+import dev.minejerik.tama.Game;
 import dev.minejerik.tama.records.PeriodicUpdate;
 
 import java.util.concurrent.Executors;

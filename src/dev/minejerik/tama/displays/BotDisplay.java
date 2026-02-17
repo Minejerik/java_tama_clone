@@ -9,6 +9,7 @@ import net.dv8tion.jda.api.EmbedBuilder;
 import net.dv8tion.jda.api.entities.MessageEmbed;
 import net.dv8tion.jda.api.entities.User;
 
+import java.awt.*;
 import java.util.Scanner;
 
 public class BotDisplay extends Display {
@@ -62,6 +63,7 @@ public class BotDisplay extends Display {
         if (periodicUpdate.alert() && !muted) {
 
             EmbedBuilder eb = new EmbedBuilder();
+            eb.setColor(new Color(225, 183, 112));
             eb.setTitle("Tamabotchi Alert!");
             eb.setFooter("/mute to stop");
 

@@ -33,7 +33,7 @@ public class TextDisplay extends Display {
         System.out.print(TextDisplayArt.getArt(gameState));
         System.out.printf("=   %s   %s   %s   %s   =%n", options[4], options[5], options[6], options[7]);
         System.out.println("=====================");
-        System.out.println(gameState);
+//        System.out.println(gameState);
     }
 
     public ActionPressed getInput() {

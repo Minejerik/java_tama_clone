@@ -105,7 +105,7 @@ public class Bot extends ListenerAdapter {
         eb.setColor(new Color(225, 183, 112));
         if (getUserGame(event.getUser()) != null) {
             String userID = event.getUser().getId();
-            eb.setTitle("Are you sure you want to stop AND DELETE your game?");
+            eb.setTitle("Are you sure you want to stop **AND DELETE** your game?");
             eb.setDescription("Your game can not be recovered after this");
             event.replyEmbeds(eb.build()).addComponents(
                     ActionRow.of(

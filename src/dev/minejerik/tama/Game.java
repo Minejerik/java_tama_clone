@@ -208,7 +208,7 @@ public class Game {
                         }
                         break;
                     case B:
-                        if (currentlySelected < 6 && !sleeping) {
+                        if (currentlySelected < 7 && !sleeping) {
                             changeMenu(CurrentMenu.VALUES[currentlySelected + 2]);
                         }
                     case C:

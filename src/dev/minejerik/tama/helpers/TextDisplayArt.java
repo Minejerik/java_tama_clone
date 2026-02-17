@@ -30,6 +30,9 @@ public class TextDisplayArt {
         } else if (menuState.cleaned()) {
             speaking = true;
             speech = "ty for clean";
+        } else if (menuState.scolded()) {
+            speaking = true;
+            speech = "no more troll";
         }
 
         if (speaking) {

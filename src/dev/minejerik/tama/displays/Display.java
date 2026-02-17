@@ -27,7 +27,7 @@ public abstract class Display {
             PeriodicUpdate periodicUpdate = game.updatePeriodic();
             periodicResult(periodicUpdate);
         };
-        scheduler.scheduleAtFixedRate(checker, 30, 30, TimeUnit.SECONDS);
+        scheduler.scheduleAtFixedRate(checker, 1, 1, TimeUnit.HOURS);
     }
 
     public abstract void startGame();

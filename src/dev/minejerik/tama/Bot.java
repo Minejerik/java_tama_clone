@@ -124,6 +124,7 @@ public class Bot extends ListenerAdapter {
         EmbedBuilder eb = new EmbedBuilder();
         eb.setColor(new Color(225, 183, 112));
         eb.setTitle("Tamabotchi About!!");
+        eb.setDescription("**Currently does not save if bot is restarted!!**");
         eb.addField("Programmer", "This bot was programmed by [Minejerik](https://minejerik.dev)", false);
         eb.addField("Artist", "Art (pfp/banner) by Glermy!", false);
         event.replyEmbeds(eb.build()).queue();
